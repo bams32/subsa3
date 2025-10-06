@@ -1,0 +1,2829 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SubsaConnect - Services pour la communauté subsaharienne au Maroc</title>
+    <link href='https://unpkg.com/boxicons@2.1.4/css/boxicons.min.css' rel='stylesheet'>
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        /* Variables de couleurs - Palette cohérente */
+        :root {
+            /* Couleurs principales */
+            --primary-blue: #74b9ff;
+            --primary-dark: #0984e3;
+            --secondary-pink: #fd79a8;
+            --secondary-dark: #e84393;
+            
+            /* Couleurs de succès et états */
+            --success-green: #00b894;
+            --success-light: #55efc4;
+            --warning-yellow: #fdcb6e;
+            --error-red: #e17055;
+            
+            /* Couleurs neutres et texte */
+            --dark-text: #2d3436;
+            --medium-text: #636e72;
+            --light-text: #b2bec3;
+            --light-gray: #ffffff;
+            --light-bg: #f8f9fa;
+            --light-blue: #e3f2fd;
+            --border-light: #e9ecef;
+            
+            /* Couleurs spéciales */
+            --whatsapp-green: #25d366;
+            --whatsapp-dark: #128c7e;
+            --premium-gradient: linear-gradient(45deg, #f093fb, #f5576c);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--primary-dark) 100%);
+            min-height: 100vh;
+        }
+
+        .mobile-container {
+            max-width: 400px;
+            margin: 20px auto;
+            background: white;
+            border-radius: 25px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .header {
+            padding: 40px 30px 30px;
+            background: white;
+            text-align: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .logo-icon {
+            background: var(--primary-blue);
+            color: var(--light-gray);
+            padding: 12px;
+            border-radius: 12px;
+            font-size: 24px;
+        }
+
+        .logo-text {
+            font-size: 32px;
+            font-weight: bold;
+            color: #2d3436;
+        }
+
+        .tagline {
+            color: #636e72;
+            font-size: 16px;
+            margin-bottom: 30px;
+        }
+
+        .search-section {
+            display: flex;
+            gap: 10px;
+            justify-content: center;
+            margin-bottom: 25px;
+            padding: 0 30px;
+        }
+
+        .btn {
+            flex: 1;
+            padding: 15px;
+            border: none;
+            border-radius: 50px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: var(--light-gray);
+            border: 2px solid var(--primary-blue);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-pink);
+            color: var(--light-gray);
+            border: 2px solid var(--secondary-pink);
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .search-bar {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 14px;
+            outline: none;
+            transition: border-color 0.3s ease;
+        }
+
+        .search-bar:focus {
+            border-color: var(--primary-blue);
+        }
+
+        /* Nouvelle barre de recherche avec icônes */
+        .search-container {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+            padding: 0 30px;
+            margin-bottom: 25px;
+        }
+
+        .search-input-wrapper {
+            flex: 1;
+            position: relative;
+        }
+
+        .search-input {
+            width: 100%;
+            padding: 15px 20px 15px 50px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 14px;
+            outline: none;
+            transition: all 0.3s ease;
+            background: white;
+        }
+
+        .search-input:focus {
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(116, 185, 255, 0.1);
+        }
+
+        .search-icon {
+            position: absolute;
+            left: 18px;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #636e72;
+            font-size: 18px;
+            pointer-events: none;
+        }
+
+        .filter-btn {
+            width: 50px;
+            height: 50px;
+            border: 2px solid #e9ecef;
+            border-radius: 50%;
+            background: white;
+            color: #636e72;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .filter-btn:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            background: var(--light-bg);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+
+        .filter-btn.active {
+            border-color: var(--primary-blue);
+            background: var(--primary-blue);
+            color: var(--light-gray);
+        }
+
+        /* Styles pour les tags de filtres */
+        .filter-tag {
+            padding: 8px 16px;
+            border: 2px solid #e9ecef;
+            border-radius: 20px;
+            background: white;
+            color: #636e72;
+            font-size: 12px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .filter-tag:hover {
+            border-color: var(--primary-blue);
+            color: var(--primary-blue);
+            background: var(--light-bg);
+        }
+
+        .filter-tag.active {
+            border-color: var(--primary-blue);
+            background: var(--primary-blue);
+            color: var(--light-gray);
+        }
+
+        /* Animation pour le panneau de filtres */
+        #filterPanel {
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===========================
+           AMÉLIORATIONS UX
+        =========================== */
+
+        /* Indicateur de progression */
+        /* Notifications toast */
+        .toast {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            background: white;
+            padding: 15px 20px;
+            border-radius: 8px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-left: 4px solid var(--success-green);
+            z-index: 10000;
+            transform: translateX(100%);
+            transition: transform 0.3s ease;
+            max-width: 300px;
+        }
+
+        .toast.show {
+            transform: translateX(0);
+        }
+
+        .toast.error {
+            border-left-color: #e74c3c;
+        }
+
+        .toast-content {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .toast-icon {
+            font-size: 18px;
+        }
+
+        .toast-message {
+            font-weight: 500;
+            color: var(--dark-text);
+            font-size: 14px;
+        }
+
+        /* Validation en temps réel */
+        .form-field.valid input,
+        .form-field.valid select {
+            border-color: var(--success-green);
+            background: rgba(39, 174, 96, 0.05);
+        }
+
+        .form-field.invalid input,
+        .form-field.invalid select {
+            border-color: #e74c3c;
+            background: rgba(231, 76, 60, 0.05);
+        }
+
+        /* Boutons avec effets */
+        .btn-enhanced {
+            position: relative;
+            overflow: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .btn-enhanced:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+
+        .btn-enhanced:active {
+            transform: translateY(0);
+        }
+
+        /* Styles pour les cartes de services détaillées */
+        .service-details-grid {
+            display: grid;
+            gap: 20px;
+            padding: 20px 30px;
+            margin-bottom: 100px;
+        }
+
+        .service-card-detail {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            overflow: hidden;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .service-card-detail:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.15);
+            border-color: var(--primary-blue);
+        }
+
+        .service-image {
+            width: 100%;
+            height: 120px;
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark));
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            color: var(--light-gray);
+        }
+
+        .service-badge {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            background: rgba(255,255,255,0.9);
+            color: var(--dark-text);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+        }
+
+        .service-content {
+            padding: 15px;
+        }
+
+        .service-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 8px;
+        }
+
+        .service-title {
+            font-size: 16px;
+            font-weight: bold;
+            color: var(--dark-text);
+            margin: 0;
+        }
+
+        .service-price {
+            background: var(--success-green);
+            color: var(--light-gray);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 12px;
+            font-weight: 600;
+            white-space: nowrap;
+        }
+
+        .service-category {
+            display: inline-block;
+            background: var(--light-blue);
+            color: var(--primary-blue);
+            padding: 3px 8px;
+            border-radius: 10px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .service-location {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            color: #636e72;
+            font-size: 12px;
+            margin-bottom: 8px;
+        }
+
+        .service-description {
+            color: #636e72;
+            font-size: 13px;
+            line-height: 1.4;
+            margin-bottom: 12px;
+        }
+
+        .service-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 10px;
+            border-top: 1px solid #f1f3f4;
+        }
+
+        .service-availability {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            font-size: 11px;
+            color: var(--success-green);
+        }
+
+        .whatsapp-btn {
+            background: var(--whatsapp-green);
+            color: var(--light-gray);
+            border: none;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+        }
+
+        .whatsapp-btn:hover {
+            background: var(--whatsapp-dark);
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(37, 211, 102, 0.3);
+        }
+
+        /* Status badges */
+        .status-available { background: #00b894; }
+        .status-busy { background: #fdcb6e; }
+        .status-offline { background: #636e72; }
+
+        .dropdown {
+            width: 100%;
+            padding: 15px 20px;
+            border: 2px solid #e9ecef;
+            border-radius: 50px;
+            font-size: 14px;
+            outline: none;
+            background: white;
+            cursor: pointer;
+            margin-top: 15px;
+        }
+
+        .hero-image {
+            margin: 0 30px 25px;
+            border-radius: 20px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .hero-img {
+            width: 100%;
+            height: 200px;
+            display: flex;
+            background-image: url(images/nounou.jpg);
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .verified-badge {
+            position: absolute;
+            bottom: 15px;
+            left: 15px;
+            background: var(--success-green);
+            color: var(--light-gray);
+            padding: 8px 15px;
+            border-radius: 50px;
+            font-size: 12px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        .categories {
+            padding: 0 30px 30px;
+        }
+
+        .categories h2 {
+            color: var(--dark-text);
+            margin-bottom: 20px;
+            font-size: 24px;
+        }
+
+        .category-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+        }
+
+        .category-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: 2px solid transparent;
+        }
+
+        .category-card:hover {
+            background: var(--light-blue);
+            border-color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .category-icon {
+            width: 50px;
+            height: 50px;
+            margin: 0 auto 10px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 20px;
+            color: var(--light-gray);
+        }
+
+        .studios-icon {
+            background: var(--primary-blue);
+        }
+
+        .colocation-icon {
+            background: var(--secondary-pink);
+        }
+
+        /* Nouvelles icônes pour toutes les catégories */
+        .job-icon {
+            background: var(--success-green);
+        }
+
+        .transport-icon {
+            background: #e17055;
+        }
+
+        .food-icon {
+            background: #fdcb6e;
+        }
+
+        .education-icon {
+            background: #6c5ce7;
+        }
+
+        .health-icon {
+            background: #fd79a8;
+        }
+
+        .services-icon {
+            background: #a29bfe;
+        }
+
+        .entertainment-icon {
+            background: #ff7675;
+        }
+
+        .shopping-icon {
+            background: #00cec9;
+        }
+
+        /* Grid adaptatif pour plus de catégories */
+        .category-grid.all-categories {
+            grid-template-columns: repeat(2, 1fr);
+            gap: 12px;
+        }
+
+        @media (max-width: 350px) {
+            .category-grid.all-categories {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Styles pour les cartes plus compactes */
+        .category-card.compact {
+            padding: 15px;
+        }
+
+        .category-card.compact .category-icon {
+            width: 40px;
+            height: 40px;
+            margin: 0 auto 8px;
+        }
+
+        .category-card.compact .category-title {
+            font-size: 14px;
+            margin-bottom: 3px;
+        }
+
+        .category-card.compact .category-subtitle {
+            font-size: 11px;
+        }
+
+        .category-title {
+            color: #2d3436;
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+
+        .category-subtitle {
+            color: #636e72;
+            font-size: 12px;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            overflow-y: auto;
+            padding: 20px 0;
+        }
+
+        .modal-content {
+            position: relative;
+            margin: 0 auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            max-width: 400px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal h3 {
+            margin-bottom: 15px;
+            color: #2d3436;
+        }
+
+        .modal p {
+            color: #636e72;
+            margin-bottom: 20px;
+            line-height: 1.5;
+        }
+
+        .modal-buttons {
+            display: flex;
+            gap: 10px;
+        }
+
+        .btn-close {
+            background: #ddd;
+            color: #333;
+        }
+
+        /* Styles pour les champs de fichier */
+        input[type="file"] {
+            cursor: pointer;
+            transition: border-color 0.3s ease;
+        }
+
+        input[type="file"]:hover {
+            border-color: var(--primary-blue) !important;
+        }
+
+        input[type="file"]:focus {
+            outline: none;
+            border-color: var(--primary-blue) !important;
+            box-shadow: 0 0 0 3px rgba(74, 144, 226, 0.1);
+        }
+
+        .file-preview {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .file-preview-item {
+            position: relative;
+            width: 60px;
+            height: 60px;
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid var(--border-light);
+        }
+
+        .file-preview-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .file-preview-item .remove-file {
+            position: absolute;
+            top: -8px;
+            right: -8px;
+            width: 20px;
+            height: 20px;
+            border-radius: 50%;
+            background: var(--error-red);
+            color: white;
+            border: none;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 12px;
+        }
+
+        .language-selector {
+            position: absolute;
+            top: 80px;
+            right: 20px;
+            display: flex;
+            gap: 5px;
+            z-index: 100;
+        }
+
+        .lang-btn {
+            padding: 8px 12px;
+            border: 2px solid var(--primary-blue);
+            background: transparent;
+            color: var(--primary-blue);
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 12px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .lang-btn.active {
+            background: var(--primary-blue);
+            color: var(--light-gray);
+        }
+
+        .lang-btn:hover {
+            background: var(--primary-blue);
+            color: var(--light-gray);
+        }
+
+        .premium-badge {
+            background: linear-gradient(45deg, #f093fb, #f5576c);
+            color: white;
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 10px;
+            font-weight: 600;
+            margin-left: 8px;
+            animation: pulse 2s infinite;
+        }
+
+        @keyframes pulse {
+            0%, 100% { opacity: 1; }
+            50% { opacity: 0.7; }
+        }
+
+        .premium-section {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            margin: 0 30px 25px;
+            padding: 20px;
+            border-radius: 20px;
+            color: white;
+            text-align: center;
+            box-shadow: 0 8px 25px rgba(240, 147, 251, 0.3);
+        }
+
+        .premium-title {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .premium-subtitle {
+            font-size: 12px;
+            opacity: 0.9;
+            margin-bottom: 15px;
+        }
+
+        .premium-btn {
+            background: white;
+            color: #f5576c;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 25px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+
+        .premium-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0,0,0,0.2);
+        }
+
+        .payment-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 15px;
+            margin-bottom: 20px;
+        }
+
+        .payment-method {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            border: 2px solid transparent;
+            transition: all 0.3s ease;
+        }
+
+        .payment-method:hover {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .payment-method.selected {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .payment-icon {
+            font-size: 24px;
+            margin-bottom: 8px;
+        }
+
+        .payment-name {
+            font-size: 12px;
+            font-weight: 600;
+            color: #2d3436;
+        }
+
+        .price-card {
+            background: #f8f9fa;
+            padding: 20px;
+            border-radius: 15px;
+            margin-bottom: 15px;
+            border: 2px solid transparent;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .price-card:hover {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .price-card.selected {
+            border-color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .price-amount {
+            font-size: 24px;
+            font-weight: bold;
+            color: var(--dark-text);
+        }
+
+        .price-period {
+            color: var(--medium-text);
+            font-size: 12px;
+        }
+
+        .price-features {
+            list-style: none;
+            margin-top: 10px;
+        }
+
+        .price-features li {
+            font-size: 12px;
+            color: #636e72;
+            margin-bottom: 5px;
+        }
+
+        .price-features li:before {
+            content: "✓ ";
+            color: #00b894;
+            font-weight: bold;
+        }
+
+        .footer-links {
+            padding: 20px 30px;
+            border-top: 1px solid #e9ecef;
+            text-align: center;
+        }
+
+        .footer-link {
+            color: var(--primary-blue);
+            text-decoration: none;
+            font-size: 12px;
+            margin: 0 10px;
+            cursor: pointer;
+        }
+
+        .footer-link:hover {
+            text-decoration: underline;
+        }
+
+        /* Menu de navigation fixe en bas */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: 400px;
+            background: white;
+            border-top: 1px solid #e9ecef;
+            box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+            z-index: 1001;
+            padding: 10px 0;
+        }
+
+        .nav-menu {
+            display: flex;
+            justify-content: space-around;
+            align-items: center;
+            padding: 0 20px;
+        }
+
+        .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            cursor: pointer;
+            padding: 8px 12px;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: #636e72;
+            min-width: 50px;
+        }
+
+        .nav-item:hover {
+            background: var(--light-bg);
+            color: var(--primary-blue);
+            transform: translateY(-2px);
+        }
+
+        .nav-item.active {
+            color: var(--primary-blue);
+            background: var(--light-blue);
+        }
+
+        .nav-icon {
+            font-size: 20px;
+            margin-bottom: 4px;
+        }
+
+        .nav-label {
+            font-size: 10px;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        /* ===========================
+           MENU HAMBURGER
+        =========================== */
+
+        .app-header {
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 60px;
+            background: var(--light-gray);
+            border-bottom: 1px solid var(--border-light);
+            z-index: 999;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+
+        .header-content {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 100%;
+            padding: 0 20px;
+        }
+
+        .hamburger-btn {
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 8px;
+            display: flex;
+            flex-direction: column;
+            gap: 4px;
+            width: 32px;
+            height: 32px;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hamburger-btn span {
+            width: 20px;
+            height: 2px;
+            background: var(--dark-text);
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-btn.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+
+        .hamburger-btn.active span:nth-child(2) {
+            opacity: 0;
+        }
+
+        .hamburger-btn.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(7px, -6px);
+        }
+
+        .app-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--primary-blue);
+            margin: 0;
+        }
+
+        .header-spacer {
+            width: 32px;
+        }
+
+        .hamburger-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s ease;
+        }
+
+        .hamburger-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .hamburger-menu {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: var(--light-gray);
+            z-index: 1001;
+            transition: left 0.3s ease;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .hamburger-menu.active {
+            left: 0;
+        }
+
+        .menu-header {
+            padding: 20px;
+            border-bottom: 1px solid var(--border-light);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 60px;
+        }
+
+        .menu-header h3 {
+            margin: 0;
+            color: var(--dark-text);
+            font-size: 18px;
+        }
+
+        .close-menu-btn {
+            background: none;
+            border: none;
+            font-size: 24px;
+            cursor: pointer;
+            color: var(--medium-text);
+            padding: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .menu-items {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+        }
+
+        .menu-item {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            padding: 15px 20px;
+            cursor: pointer;
+            transition: background-color 0.2s ease;
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .menu-item:hover {
+            background: rgba(74, 144, 226, 0.1);
+        }
+
+        .menu-item i {
+            font-size: 20px;
+            color: var(--primary-blue);
+            width: 24px;
+            text-align: center;
+        }
+
+        .menu-item span {
+            font-size: 16px;
+            color: var(--dark-text);
+            font-weight: 500;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -2px;
+            right: 8px;
+            background: #e84393;
+            color: white;
+            border-radius: 50%;
+            width: 16px;
+            height: 16px;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+        }
+
+        /* Ajuster le padding du container pour le menu fixe */
+        .mobile-container {
+            margin-bottom: 80px;
+            padding-top: 80px; /* Espace pour le header fixe */
+        }
+    </style>
+</head>
+<body>
+    <div class="mobile-container">
+        <!-- Header avec menu hamburger -->
+        <header class="app-header">
+            <div class="header-content">
+                <button class="hamburger-btn" onclick="toggleHamburgerMenu()" id="hamburgerBtn">
+                    <span></span>
+                    <span></span>
+                    <span></span>
+                </button>
+                <h1 class="app-title">SubsaMa</h1>
+                <div class="header-spacer"></div>
+            </div>
+        </header>
+
+        <!-- Menu hamburger overlay -->
+        <div class="hamburger-overlay" id="hamburgerOverlay" onclick="closeHamburgerMenu()"></div>
+        
+        <!-- Menu hamburger -->
+        <nav class="hamburger-menu" id="hamburgerMenu">
+            <div class="menu-header">
+                <h3>Menu</h3>
+                <button class="close-menu-btn" onclick="closeHamburgerMenu()">
+                    <i class='bx bx-x'></i>
+                </button>
+            </div>
+            <ul class="menu-items">
+                <li class="menu-item" onclick="showProfile()">
+                    <i class='bx bx-user'></i>
+                    <span>Mon Profil</span>
+                </li>
+                <li class="menu-item" onclick="showLoginModal()">
+                    <i class='bx bx-log-in'></i>
+                    <span>Connexion</span>
+                </li>
+                <li class="menu-item" onclick="showPrivacyPolicy()">
+                    <i class='bx bx-shield-check'></i>
+                    <span>Politique de Confidentialité</span>
+                </li>
+                <li class="menu-item" onclick="showAbout()">
+                    <i class='bx bx-info-circle'></i>
+                    <span>À Propos</span>
+                </li>
+                <li class="menu-item" onclick="contactSupport()">
+                    <i class='bx bx-support'></i>
+                    <span>Support</span>
+                </li>
+            </ul>
+        </nav>
+
+        <!-- Language Selector -->
+        <div class="language-selector">
+            <button class="lang-btn active" onclick="changeLanguage('fr')" id="fr-btn">FR</button>
+            <button class="lang-btn" onclick="changeLanguage('en')" id="en-btn">EN</button>
+        </div>
+
+        <!-- Header -->
+        <!-- <div class="header">
+            <div class="logo">
+                <div class="logo-icon">🏠</div>
+                <div class="logo-text">AfriConnect</div>
+            </div>
+            <div class="tagline">Services pour la communauté subsaharienne au Maroc</div>
+        </div> -->
+
+        <!-- Remplace l'ancien logo dans .mobile-container par ce bloc, à placer en haut du contenu principal : -->
+        <div style="text-align:center; margin: 30px 0 20px 0;">
+            <img src="images/Logo.png" alt="Logo SUBSA" style="width:140px; max-width:80vw; display:block; margin:0 auto 10px auto; filter: drop-shadow(0 2px 8px var(--primary-blue)66);">
+        </div>
+
+        <!-- Search Section -->
+        <div class="search-section" style="display: flex; gap: 10px; justify-content: center; margin-bottom: 25px;">
+            <button class="btn btn-primary" onclick="showHousingList()" style="display: flex; align-items: center; gap: 8px;">
+                <i class='bx bx-home-alt' style="font-size: 20px;"></i>
+                <span>Logements</span>
+            </button>
+            <button class="btn btn-secondary" onclick="showJobList()" style="display: flex; align-items: center; gap: 8px;">
+                <i class='bx bx-briefcase' style="font-size: 20px;"></i>
+                <span>Travail</span>
+            </button>
+        </div>
+
+        <!-- Search Bar -->
+        <div class="search-container">
+            <div class="search-input-wrapper">
+                <i class='bx bx-search search-icon'></i>
+                <input type="text" class="search-input" placeholder="Rechercher un logement, ville..." id="mainSearchInput">
+            </div>
+            <button class="filter-btn" onclick="toggleFilters()" id="filterBtn" title="Filtres de recherche">
+                <i class='bx bx-filter-alt'></i>
+            </button>
+        </div>
+
+        <!-- Hero Image -->
+        <div class="hero-image">
+            <div class="hero-img">
+                <i class='bx bx-group' style="font-size: 24px; margin-right: 10px;"></i>Communauté Subsaharienne
+                <div class="verified-badge">
+                    <i class='bx bx-check-circle' style="font-size: 14px; margin-right: 5px;"></i>Annonces vérifiées
+                </div>
+            </div>
+        </div>
+ 
+    <!-- Menu de navigation fixe en bas -->
+    <div class="bottom-nav">
+        <div class="nav-menu">
+            <a href="#" class="nav-item active" onclick="setActiveNav(this, 'home')">
+                <div class="nav-icon"><i class='bx bx-home-alt'></i></div>
+                <div class="nav-label">Accueil</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showHousingList(); setActiveNav(this, 'housing')">
+                <div class="nav-icon"><i class='bx bx-buildings'></i></div>
+                <div class="nav-label">Maison</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showJobList(); setActiveNav(this, 'job')">
+                <div class="nav-icon"><i class='bx bx-briefcase'></i></div>
+                <div class="nav-label">Travail</div>
+            </a>
+            <a href="#" class="nav-item" onclick="showPublishModal(); setActiveNav(this, 'publish');">
+                <div class="nav-icon"><i class='bx bx-plus-circle'></i></div>
+                <div class="nav-label">Publier</div>
+            </a>
+        </div>
+    </div>
+
+    <!-- Modals -->
+    <div id="find-housing" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-home-alt' style="margin-right: 8px;"></i>Trouver un logement</h3>
+            <p>Découvrez des milliers de logements vérifiés au Maroc. Parfait pour la communauté subsaharienne : studios, colocations, appartements.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="showHousingList(); closeModal()">Voir tous les logements</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="find-job" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-briefcase' style="margin-right: 8px;"></i>Trouver un travail</h3>
+            <p>Découvrez des offres d'emploi adaptées à la communauté subsaharienne au Maroc : services, commerce, restaurants, garde d'enfants, etc.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="showJobList(); closeModal()">Voir tous les emplois</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="become-provider" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-buildings' style="margin-right: 8px;"></i>Devenir prestataire</h3>
+            <p>Louez votre logement à la communauté subsaharienne en toute sécurité. Gestion simplifiée, paiements sécurisés et support client dédié.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-secondary" onclick="simulateProvider()">Publier une annonce</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="studios" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-building-house' style="margin-right: 8px;"></i>Studios disponibles</h3>
+            <p>Studios meublés de 20-35m² parfaits pour la communauté subsaharienne. Prix moyen : 3000-5000 MAD/mois.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="showHousingList(); closeModal()">Voir tous les studios</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="colocation" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-group' style="margin-right: 8px;"></i>Colocations disponibles</h3>
+            <p>Chambres en colocation avec la communauté subsaharienne. Espaces partagés, ambiance conviviale. Prix : 2000-3500 MAD/mois.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="showHousingList(); closeModal()">Voir toutes les colocations</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="search-results" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-search' style="margin-right: 8px;"></i>Résultats de recherche</h3>
+            <p><strong>Ville sélectionnée:</strong> <span id="selectedCity">Toutes les villes</span></p>
+            <p><strong>Recherche:</strong> <span id="searchTerm">Tous les logements</span></p>
+            <p>42 logements trouvés dans votre zone de recherche !</p>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="showHousingList(); closeModal()">Voir tous les logements</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Category Detail Modals -->
+    <div id="housing-category" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-home-alt' style="margin-right: 8px;"></i>Logement</h3>
+            <div style="display: grid; gap: 10px; margin: 15px 0;">
+                <button class="btn btn-primary" onclick="closeModal(); showHousingList();" style="display: flex; align-items: center; gap: 8px;">
+                    <i class='bx bx-list-ul'></i>Voir tous les logements
+                </button>
+                <button class="btn btn-primary" onclick="openModal('studios')" style="display: flex; align-items: center; gap: 8px;">
+                    <i class='bx bx-building-house'></i>Studios disponibles
+                </button>
+                <button class="btn btn-primary" onclick="openModal('colocation')" style="display: flex; align-items: center; gap: 8px;">
+                    <i class='bx bx-group'></i>Colocations
+                </button>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <div id="jobs-category" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-briefcase' style="margin-right: 8px;"></i>Emploi</h3>
+            <div style="display: grid; gap: 10px; margin: 15px 0;">
+                <button class="btn btn-primary" onclick="closeModal(); showJobList();" style="display: flex; align-items: center; gap: 8px;">
+                    <i class='bx bx-list-ul'></i>Voir tous les emplois
+                </button>
+            </div>
+            <p>Découvrez des opportunités d'emploi pour la communauté subsaharienne :</p>
+            <div style="text-align: left; margin: 15px 0; font-size: 14px;">
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px; background: var(--light-bg); border-radius: 8px;">
+                    <i class='bx bx-home-smile' style="color: var(--primary-blue); font-size: 20px;"></i>
+                    <div>
+                        <strong>Services domestiques</strong><br>
+                        <span style="color: var(--medium-text); font-size: 12px;">Ménage, garde d'enfants, jardinage</span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <i class='bx bx-restaurant' style="color: #00b894; font-size: 20px;"></i>
+                    <div>
+                        <strong>Restauration</strong><br>
+                        <span style="color: #636e72; font-size: 12px;">Serveur, cuisinier, livreur</span>
+                    </div>
+                </div>
+                <div style="display: flex; align-items: center; gap: 10px; margin-bottom: 10px; padding: 10px; background: #f8f9fa; border-radius: 8px;">
+                    <i class='bx bx-chalkboard' style="color: #6c5ce7; font-size: 20px;"></i>
+                    <div>
+                        <strong>Soutien scolaire</strong><br>
+                        <span style="color: #636e72; font-size: 12px;">Cours particuliers, aide aux devoirs</span>
+                    </div>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="showJobList()">Voir toutes les offres</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Premium Modal -->
+    <div id="premium" class="modal" style="display: none;">
+        <div class="modal-content">
+            <h3><i class='bx bx-crown' style="margin-right: 8px; color: #f39c12;"></i>Bientôt disponible</h3>
+            <p>La version Premium d'AfriConnect arrive prochainement avec des fonctionnalités exclusives pour les étudiants africains.</p>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Terms Modal -->
+    <div id="terms" class="modal">
+        <div class="modal-content" style="max-height: 70vh; overflow-y: auto;">
+            <h3><i class='bx bx-file-blank' style="margin-right: 8px;"></i>Conditions d'utilisation</h3>
+            <div style="text-align: left; font-size: 12px; line-height: 1.4;">
+                <h4>1. ACCEPTATION DES CONDITIONS</h4>
+                <p>En utilisant AfriConnect, vous acceptez les présentes conditions d'utilisation.</p>
+                
+                <h4>2. DESCRIPTION DU SERVICE</h4>
+                <p>AfriConnect est une plateforme de mise en relation entre étudiants et propriétaires de logements en Afrique.</p>
+                
+                <h4>3. RESPONSABILITÉS DES UTILISATEURS</h4>
+                <p>• Fournir des informations exactes et à jour<br>
+                • Respecter les autres utilisateurs<br>
+                • Ne pas publier de contenu illégal ou offensant<br>
+                • Payer les loyers convenus dans les délais</p>
+                
+                <h4>4. POLITIQUE DE PAIEMENT</h4>
+                <p>• Les paiements sont sécurisés via nos partenaires locaux<br>
+                • Remboursement possible sous 48h en cas d'annulation<br>
+                • Frais de service : 3% du montant de la transaction</p>
+                
+                <h4>5. PROTECTION DES DONNÉES</h4>
+                <p>Vos données sont protégées conformément aux lois africaines sur la vie privée.</p>
+                
+                <h4>6. RÉSOLUTION DES CONFLITS</h4>
+                <p>En cas de litige, nous proposons une médiation gratuite avant tout recours judiciaire.</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Privacy Modal -->
+    <div id="privacy" class="modal">
+        <div class="modal-content" style="max-height: 70vh; overflow-y: auto;">
+            <h3><i class='bx bx-shield-check' style="margin-right: 8px;"></i>Politique de confidentialité</h3>
+            <div style="text-align: left; font-size: 12px; line-height: 1.4;">
+                <h4>COLLECTE DES DONNÉES</h4>
+                <p>Nous collectons uniquement les données nécessaires au service :</p>
+                <p>• Informations de profil (nom, email, téléphone)<br>
+                • Préférences de logement<br>
+                • Historique des recherches<br>
+                • Données de paiement (cryptées)</p>
+                
+                <h4>UTILISATION DES DONNÉES</h4>
+                <p>Vos données servent à :</p>
+                <p>• Améliorer nos recommandations<br>
+                • Faciliter la communication avec les propriétaires<br>
+                • Assurer la sécurité de la plateforme<br>
+                • Traiter les paiements</p>
+                
+                <h4>PARTAGE DES DONNÉES</h4>
+                <p>Nous ne vendons jamais vos données personnelles. Partage limité à :</p>
+                <p>• Propriétaires (informations de contact uniquement)<br>
+                • Partenaires de paiement (données cryptées)<br>
+                • Autorités légales (si requis par la loi)</p>
+                
+                <h4>VOS DROITS</h4>
+                <p>• Accès à vos données personnelles<br>
+                • Modification de vos informations<br>
+                • Suppression de votre compte<br>
+                • Opposition au traitement</p>
+                
+                <h4>SÉCURITÉ</h4>
+                <p>Chiffrement SSL, authentification à deux facteurs, audits de sécurité réguliers.</p>
+                
+                <h4>CONTACT</h4>
+                <p>Questions ? privacy@africonnect.com</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Support Modal -->
+    <div id="support" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-support' style="margin-right: 8px;"></i>Centre d'aide</h3>
+            <div style="text-align: left; font-size: 14px;">
+                <h4 style="color: var(--primary-blue); margin-bottom: 10px;"><i class='bx bx-phone' style="margin-right: 5px;"></i>CONTACTS D'URGENCE</h4>
+                <p>• WhatsApp : +221 XX XXX XXXX<br>
+                • Email : support@africonnect.com<br>
+                • Telegram : @AfriConnectSupport</p>
+                
+                <h4 style="color: var(--primary-blue); margin: 15px 0 10px;"><i class='bx bx-time' style="margin-right: 5px;"></i>HORAIRES</h4>
+                <p>• Premium : 24h/7j<br>
+                • Standard : 8h-20h (Lun-Sam)</p>
+                
+                <h4 style="color: var(--primary-blue); margin: 15px 0 10px;"><i class='bx bx-world' style="margin-right: 5px;"></i>LANGUES</h4>
+                <p>Français, Anglais, Wolof, Arabe, Swahili</p>
+                
+                <h4 style="color: var(--primary-blue); margin: 15px 0 10px;"><i class='bx bx-error' style="margin-right: 5px;"></i>URGENCES</h4>
+                <p>Problème de logement, sécurité, paiement bloqué : réponse < 1h</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Ouverture WhatsApp...')">Contacter maintenant</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Favorites Modal -->
+    <div id="favorites" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-heart' style="margin-right: 8px;"></i>Mes Favoris</h3>
+            <p>Vous avez <strong>3 logements</strong> sauvegardés dans vos favoris.</p>
+            <div style="text-align: left; font-size: 14px; margin: 15px 0;">
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+                    <strong>Studio Casablanca</strong><br>
+                    <span style="color: #636e72;">3500 MAD/mois • 25m²</span>
+                </div>
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 10px;">
+                    <strong>Colocation Rabat</strong><br>
+                    <span style="color: #636e72;">2800 MAD/mois • Chambre privée</span>
+                </div>
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px;">
+                    <strong>Appartement Marrakech</strong><br>
+                    <span style="color: #636e72;">4200 MAD/mois • 2 pièces</span>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Consultation des favoris détaillés...')">Voir tous</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Messages Modal -->
+    <div id="messages" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-message-dots' style="margin-right: 8px;"></i>Messages</h3>
+            <p>Vous avez <strong>2 nouveaux messages</strong> de propriétaires.</p>
+            <div style="text-align: left; font-size: 14px; margin: 15px 0;">
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; margin-bottom: 10px; background: var(--light-blue);">
+                    <strong><i class='bx bx-user-circle' style="color: var(--primary-blue); margin-right: 5px;"></i>Ahmed - Propriétaire</strong><br>
+                    <span style="color: var(--medium-text);">"Bonjour, votre dossier pour le studio a été accepté..."</span><br>
+                    <small style="color: var(--primary-blue);">Il y a 2h</small>
+                </div>
+                <div style="border: 1px solid #e9ecef; border-radius: 10px; padding: 10px; background: var(--light-blue);">
+                    <strong><i class='bx bx-user-circle' style="color: var(--primary-blue); margin-right: 5px;"></i>Fatima - Propriétaire</strong><br>
+                    <span style="color: var(--medium-text);">"Nous pouvons organiser une visite demain..."</span><br>
+                    <small style="color: var(--primary-blue);">Il y a 1 jour</small>
+                </div>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Ouverture de la messagerie complète...')">Ouvrir messagerie</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Profile Modal -->
+    <div id="profile" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-user' style="margin-right: 8px;"></i>Mon Profil</h3>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <div style="width: 60px; height: 60px; background: var(--primary-blue); border-radius: 50%; margin: 0 auto 10px; display: flex; align-items: center; justify-content: center; font-size: 24px; color: var(--light-gray);"><i class='bx bx-user'></i></div>
+                <strong>Membre SubsaConnect</strong><br>
+                <span style="color: var(--medium-text); font-size: 12px;">Membre depuis mars 2024</span>
+            </div>
+            <div style="text-align: left; font-size: 14px;">
+                <p style="margin-bottom: 10px;"><i class='bx bx-envelope' style="margin-right: 5px;"></i>Email vérifié <i class='bx bx-check-circle' style="color: #00b894;"></i></p>
+                <p style="margin-bottom: 10px;"><i class='bx bx-phone' style="margin-right: 5px;"></i>Téléphone vérifié <i class='bx bx-check-circle' style="color: #00b894;"></i></p>
+                <p style="margin-bottom: 10px;"><i class='bx bx-book' style="margin-right: 5px;"></i>Profil vérifié <i class='bx bx-check-circle' style="color: #00b894;"></i></p>
+                <p style="margin-bottom: 15px;"><i class='bx bx-star' style="margin-right: 5px;"></i>Note: 4.8/5 (12 avis)</p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="alert('Modification du profil...')">Modifier profil</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de création de compte / connexion -->
+    <div id="account-modal" class="modal">
+        <div class="modal-content">
+            <h3><i class='bx bx-user-plus' style="margin-right: 8px;"></i>Créer un compte ou se connecter</h3>
+            <p style="color: var(--medium-text); margin-bottom: 20px; font-size: 14px; text-align: center;">
+                Pour publier une annonce, vous devez créer un compte ou vous connecter
+            </p>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                <!-- Formulaire de connexion/inscription -->
+                <div style="background: var(--light-bg); padding: 15px; border-radius: 10px;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--dark-text);">Vos informations</h4>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Nom complet *</label>
+                        <input type="text" id="user-name" placeholder="Ex: Mohamed Diallo" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Email *</label>
+                        <input type="email" id="user-email" placeholder="Ex: mohamed@gmail.com" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Téléphone *</label>
+                        <input type="tel" id="user-phone" placeholder="Ex: +212 6XX XXX XXX" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 15px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Ville *</label>
+                        <select id="user-city" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                            <option value="">Choisir votre ville</option>
+                            <option value="casablanca">Casablanca</option>
+                            <option value="rabat">Rabat</option>
+                            <option value="marrakech">Marrakech</option>
+                            <option value="fes">Fès</option>
+                            <option value="tangier">Tanger</option>
+                            <option value="agadir">Agadir</option>
+                        </select>
+                    </div>
+                    
+                    <div style="display: flex; align-items: center; gap: 8px; margin-bottom: 15px;">
+                        <input type="checkbox" id="accept-terms" style="width: 16px; height: 16px;">
+                        <label for="accept-terms" style="font-size: 12px; color: var(--medium-text);">
+                            J'accepte les <a href="#" style="color: var(--primary-blue);">conditions d'utilisation</a>
+                        </label>
+                    </div>
+                </div>
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="createAccount()" style="background: var(--success-green);">
+                    <i class='bx bx-check'></i> Créer mon compte
+                </button>
+                <button class="btn btn-close" onclick="closeModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de publication d'annonce -->
+    <div id="publish-ad-modal" class="modal">
+        <div class="modal-content" style="max-height: 80vh; overflow-y: auto;">
+            <h3><i class='bx bx-edit' style="margin-right: 8px;"></i>Publier une annonce</h3>
+            <p style="color: var(--medium-text); margin-bottom: 20px; font-size: 14px; text-align: center;">
+                Remplissez les informations de votre annonce
+            </p>
+            
+            <div style="display: flex; flex-direction: column; gap: 15px;">
+                
+                <!-- Type d'annonce -->
+                <div style="background: var(--light-bg); padding: 15px; border-radius: 10px;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--dark-text);">Type d'annonce *</h4>
+                    <div style="display: flex; gap: 10px; flex-wrap: wrap;">
+                        <button type="button" class="ad-type-btn" data-type="logement" onclick="selectAdType('logement')" style="flex: 1; padding: 10px; border: 2px solid var(--primary-blue); background: var(--primary-blue); color: var(--light-gray); border-radius: 8px; font-size: 12px; cursor: pointer;">
+                            <i class='bx bx-home'></i> Logement
+                        </button>
+                        <button type="button" class="ad-type-btn" data-type="emploi" onclick="selectAdType('emploi')" style="flex: 1; padding: 10px; border: 2px solid var(--success-green); background: transparent; color: var(--success-green); border-radius: 8px; font-size: 12px; cursor: pointer;">
+                            <i class='bx bx-briefcase'></i> Emploi
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Informations générales -->
+                <div style="background: var(--light-bg); padding: 15px; border-radius: 10px;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--dark-text);">Informations générales</h4>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Titre de l'annonce *</label>
+                        <input type="text" id="ad-title" placeholder="Ex: Studio meublé centre-ville" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                    </div>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Description *</label>
+                        <textarea id="ad-description" rows="3" placeholder="Décrivez votre offre en détail..." style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px; resize: vertical;"></textarea>
+                    </div>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Prix (MAD) *</label>
+                            <input type="number" id="ad-price" placeholder="Ex: 3500" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Ville *</label>
+                            <select id="ad-city" style="width: 100%; padding: 10px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 14px;">
+                                <option value="">Choisir une ville</option>
+                                <option value="casablanca">Casablanca</option>
+                                <option value="rabat">Rabat</option>
+                                <option value="marrakech">Marrakech</option>
+                                <option value="fes">Fès</option>
+                                <option value="tangier">Tanger</option>
+                                <option value="agadir">Agadir</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques au logement -->
+                <div id="housing-fields" style="background: var(--light-blue); padding: 15px; border-radius: 10px; display: none;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--dark-text);">Détails du logement</h4>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Type</label>
+                            <select id="housing-type" style="width: 100%; padding: 8px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 13px;">
+                                <option value="studio">Studio</option>
+                                <option value="colocation">Colocation</option>
+                                <option value="appartement">Appartement</option>
+                                <option value="residence">Résidence</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Surface (m²)</label>
+                            <input type="number" id="housing-surface" placeholder="Ex: 25" style="width: 100%; padding: 8px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 13px;">
+                        </div>
+                    </div>
+                    
+                    <div style="margin-bottom: 10px;">
+                        <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Équipements</label>
+                        <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+                            <label style="display: flex; align-items: center; gap: 5px; font-size: 11px;">
+                                <input type="checkbox" value="wifi"> WiFi
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px; font-size: 11px;">
+                                <input type="checkbox" value="meuble"> Meublé
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px; font-size: 11px;">
+                                <input type="checkbox" value="cuisine"> Cuisine équipée
+                            </label>
+                            <label style="display: flex; align-items: center; gap: 5px; font-size: 11px;">
+                                <input type="checkbox" value="balcon"> Balcon
+                            </label>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Champs spécifiques à l'emploi -->
+                <div id="job-fields" style="background: #e8f5e8; padding: 15px; border-radius: 10px; display: none;">
+                    <h4 style="margin: 0 0 10px 0; color: var(--dark-text);">Détails de l'emploi</h4>
+                    
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-bottom: 10px;">
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Type de contrat</label>
+                            <select id="job-type" style="width: 100%; padding: 8px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 13px;">
+                                <option value="temps-partiel">Temps partiel</option>
+                                <option value="temps-plein">Temps plein</option>
+                                <option value="stage">Stage</option>
+                                <option value="freelance">Freelance</option>
+                            </select>
+                        </div>
+                        <div>
+                            <label style="display: block; margin-bottom: 5px; font-size: 12px; color: var(--medium-text);">Secteur</label>
+                            <select id="job-sector" style="width: 100%; padding: 8px; border: 1px solid var(--border-light); border-radius: 6px; font-size: 13px;">
+                                <option value="services">Services domestiques</option>
+                                <option value="restauration">Restauration</option>
+                                <option value="commerce">Commerce</option>
+                                <option value="education">Éducation</option>
+                                <option value="autres">Autres</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+            
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="publishAd()" style="background: var(--success-green);">
+                    <i class='bx bx-check'></i> Publier l'annonce
+                </button>
+                <button class="btn btn-close" onclick="closeModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Connexion/Inscription -->
+    <div id="auth-modal" class="modal">
+        <div class="modal-content">
+            <h3>Se connecter</h3>
+            <p style="color: var(--medium-text); margin-bottom: 20px;">Connectez-vous pour publier vos annonces</p>
+            
+            <!-- Formulaire de connexion -->
+            <div style="margin-bottom: 15px;">
+                <input type="email" id="login-email" placeholder="Votre email" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <input type="password" id="login-password" placeholder="Votre mot de passe" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+            </div>
+            <button onclick="handleLogin()" class="btn-enhanced" style="width: 100%; padding: 12px; background: var(--primary-blue); color: var(--light-gray); border: none; border-radius: 8px; font-weight: 600; margin-bottom: 10px; cursor: pointer;">
+                Se connecter
+            </button>
+            
+            <div style="text-align: center; margin-top: 15px;">
+                <p style="color: var(--medium-text); font-size: 14px;">
+                    Pas de compte ? 
+                    <a href="#" onclick="showRegisterModal()" style="color: var(--primary-blue); text-decoration: none;">S'inscrire</a>
+                </p>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal d'Inscription -->
+    <div id="register-modal" class="modal">
+        <div class="modal-content">
+            <h3>Créer un compte</h3>
+            <p style="color: var(--medium-text); margin-bottom: 20px;">Rejoignez la communauté SubsaConnect</p>
+            
+            <div style="margin-bottom: 15px;">
+                <input type="text" id="register-name" placeholder="Votre nom complet" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <input type="email" id="register-email" placeholder="Votre email" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 15px;">
+                <input type="tel" id="register-phone" placeholder="Votre téléphone" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+            </div>
+            <div style="margin-bottom: 20px;">
+                <input type="password" id="register-password" placeholder="Choisir un mot de passe" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+            </div>
+            <button onclick="handleRegister()" class="btn-enhanced" style="width: 100%; padding: 12px; background: var(--success-green); color: var(--light-gray); border: none; border-radius: 8px; font-weight: 600; cursor: pointer;">
+                Créer mon compte
+            </button>
+            
+            <div style="text-align: center; margin-top: 15px;">
+                <p style="color: var(--medium-text); font-size: 14px;">
+                    Déjà un compte ? 
+                    <a href="#" onclick="showLoginModal()" style="color: var(--primary-blue); text-decoration: none;">Se connecter</a>
+                </p>
+            </div>
+
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal de Publication d'Annonce -->
+    <!-- Modal de Publication -->
+    <div id="publish-modal" class="modal">
+        <div class="modal-content">
+            <h3>Publier une annonce</h3>
+            <p style="color: var(--medium-text); margin-bottom: 20px;">Créez votre annonce rapidement</p>
+            
+            <!-- Type d'annonce -->
+            <div style="margin-bottom: 20px;">
+                <label style="display: block; margin-bottom: 10px; font-weight: 600; color: var(--dark-text);">Type d'annonce</label>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 10px;">
+                    <button onclick="selectAdType('logement')" id="ad-type-logement" class="ad-type-btn" style="padding: 15px; border: 2px solid var(--border-light); border-radius: 8px; background: var(--light-gray); cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                        🏠 Logement
+                    </button>
+                    <button onclick="selectAdType('emploi')" id="ad-type-emploi" class="ad-type-btn" style="padding: 15px; border: 2px solid var(--border-light); border-radius: 8px; background: var(--light-gray); cursor: pointer; display: flex; align-items: center; gap: 8px;">
+                        💼 Emploi
+                    </button>
+                </div>
+            </div>
+
+            <!-- Formulaire pour Logement -->
+            <div id="housing-form" class="ad-form" style="display: none;">
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="housing-title" placeholder="Titre de l'annonce" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <select id="housing-type" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                        <option value="">Type de logement</option>
+                        <option value="studio">Studio</option>
+                        <option value="apartment">Appartement</option>
+                        <option value="room">Chambre</option>
+                        <option value="colocation">Colocation</option>
+                    </select>
+                    <input type="number" id="housing-price" placeholder="Prix (MAD/mois)" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="housing-location" placeholder="Ville et quartier" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <textarea id="housing-description" placeholder="Description du logement" style="width: 100%; height: 80px; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px; resize: vertical;"></textarea>
+                </div>
+                <!-- Champ média -->
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark-text);">📷 Photos du logement</label>
+                    <input type="file" id="housing-media" accept="image/*" multiple style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px; background: var(--light-gray);">
+                    <small style="color: var(--medium-text); font-size: 12px; margin-top: 5px; display: block;">Sélectionnez jusqu'à 5 photos (JPG, PNG, max 5MB chacune)</small>
+                </div>
+            </div>
+
+            <!-- Formulaire pour Emploi -->
+            <div id="job-form" class="ad-form" style="display: none;">
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="job-title" placeholder="Titre du poste" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                </div>
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px;">
+                    <select id="job-category" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                        <option value="">Catégorie</option>
+                        <option value="housekeeping">Services domestiques</option>
+                        <option value="childcare">Garde d'enfants</option>
+                        <option value="restaurant">Restauration</option>
+                        <option value="delivery">Livraison</option>
+                        <option value="tutoring">Cours particuliers</option>
+                        <option value="other">Autre</option>
+                    </select>
+                    <input type="number" id="job-salary" placeholder="Salaire (MAD/mois)" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <input type="text" id="job-location" placeholder="Lieu de travail" style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px;">
+                </div>
+                <div style="margin-bottom: 15px;">
+                    <textarea id="job-description" placeholder="Description du poste" style="width: 100%; height: 80px; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px; resize: vertical;"></textarea>
+                </div>
+                <!-- Champ média -->
+                <div style="margin-bottom: 15px;">
+                    <label style="display: block; margin-bottom: 8px; font-weight: 600; color: var(--dark-text);">📷 Documents/Photos</label>
+                    <input type="file" id="job-media" accept="image/*,.pdf,.doc,.docx" multiple style="width: 100%; padding: 12px; border: 2px solid var(--border-light); border-radius: 8px; font-size: 14px; background: var(--light-gray);">
+                    <small style="color: var(--medium-text); font-size: 12px; margin-top: 5px; display: block;">Photos, CV ou documents (JPG, PNG, PDF, DOC, max 5MB chacun)</small>
+                </div>
+            </div>
+
+            <div class="modal-buttons">
+                <button onclick="publishAd()" id="publish-btn" style="flex: 1; padding: 12px; background: var(--primary-blue); color: var(--light-gray); border: none; border-radius: 8px; font-weight: 600; cursor: pointer;" disabled>
+                    Publier
+                </button>
+                <button class="btn btn-close" onclick="closeModal()">Annuler</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal Politique de Confidentialité -->
+    <div id="privacy-modal" class="modal">
+        <div class="modal-content">
+            <h3>🔒 Politique de Confidentialité</h3>
+            <div style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                <h4>1. Collecte des données</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    Nous collectons uniquement les informations nécessaires au fonctionnement de la plateforme : nom, email, téléphone et annonces publiées.
+                </p>
+                
+                <h4>2. Utilisation des données</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    Vos données sont utilisées pour :
+                    • Faciliter la communication entre utilisateurs<br>
+                    • Améliorer nos services<br>
+                    • Assurer la sécurité de la plateforme
+                </p>
+                
+                <h4>3. Protection des données</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    Nous utilisons des mesures de sécurité avancées pour protéger vos informations personnelles. Vos données ne sont jamais vendues à des tiers.
+                </p>
+                
+                <h4>4. Vos droits</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    Vous pouvez à tout moment :
+                    • Modifier vos informations<br>
+                    • Supprimer votre compte<br>
+                    • Demander une copie de vos données
+                </p>
+                
+                <h4>5. Contact</h4>
+                <p style="color: var(--medium-text);">
+                    Pour toute question concernant cette politique, contactez-nous via WhatsApp ou email.
+                </p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal À Propos -->
+    <div id="about-modal" class="modal">
+        <div class="modal-content">
+            <h3>ℹ️ À Propos de SubsaMa</h3>
+            <div style="text-align: center; margin-bottom: 20px;">
+                <img src="images/Logo.png" alt="Logo SubsaMa" style="width: 80px; margin-bottom: 10px;">
+            </div>
+            <div style="max-height: 400px; overflow-y: auto; margin-bottom: 20px;">
+                <h4>Notre Mission</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    SubsaMa est une plateforme dédiée à la communauté subsaharienne au Maroc. Nous facilitons l'accès au logement et à l'emploi pour créer des liens solides au sein de notre communauté.
+                </p>
+                
+                <h4>Nos Services</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    • 🏠 <strong>Logements</strong> : Trouvez et proposez des logements adaptés<br>
+                    • 💼 <strong>Emplois</strong> : Découvrez des opportunités professionnelles<br>
+                    • 🤝 <strong>Communauté</strong> : Connectez-vous avec d'autres membres<br>
+                    • ✅ <strong>Sécurité</strong> : Annonces vérifiées et modérées
+                </p>
+                
+                <h4>Notre Engagement</h4>
+                <p style="color: var(--medium-text); margin-bottom: 15px;">
+                    Nous nous engageons à maintenir une plateforme sûre, inclusive et respectueuse pour tous les membres de la communauté subsaharienne au Maroc.
+                </p>
+                
+                <h4>Version</h4>
+                <p style="color: var(--medium-text); font-size: 12px;">
+                    SubsaMa v1.0 - Octobre 2025
+                </p>
+            </div>
+            <div class="modal-buttons">
+                <button class="btn btn-primary" onclick="contactSupport()">Nous Contacter</button>
+                <button class="btn btn-close" onclick="closeModal()">Fermer</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Section principale des services disponibles -->
+    <div id="services-list-section" style="padding: 20px;">
+        <h2 style="text-align: center; color: var(--dark-text); margin-bottom: 20px;">
+            <i class='bx bx-list-ul' style="margin-right: 8px;"></i>Services disponibles
+        </h2>
+        
+        <!-- Filtres rapides -->
+        <div style="display: flex; gap: 10px; margin-bottom: 20px; justify-content: center; flex-wrap: wrap;">
+            <button onclick="filterServices('all')" class="filter-btn active" id="filter-all" style="padding: 8px 16px; border: 2px solid var(--primary-blue); background: var(--primary-blue); color: var(--light-gray); border-radius: 20px; font-size: 12px; cursor: pointer;">
+                Tous
+            </button>
+            <button onclick="filterServices('logement')" class="filter-btn" id="filter-logement" style="padding: 8px 16px; border: 2px solid var(--primary-blue); background: transparent; color: var(--primary-blue); border-radius: 20px; font-size: 12px; cursor: pointer;">
+                🏠 Logement
+            </button>
+            <button onclick="filterServices('emploi')" class="filter-btn" id="filter-emploi" style="padding: 8px 16px; border: 2px solid var(--success-green); background: transparent; color: var(--success-green); border-radius: 20px; font-size: 12px; cursor: pointer;">
+                💼 Emploi
+            </button>
+        </div>
+
+        <!-- Grille des services -->
+        <div id="services-grid" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 15px;">
+            
+            <!-- Logements -->
+            <div class="service-item" data-category="logement" style="background: var(--light-gray); border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="service-header" style="height: 100px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark)); position: relative; display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 32px;">
+                    <i class='bx bx-buildings'></i>
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--success-green); color: var(--light-gray); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">
+                        Disponible
+                    </div>
+                </div>
+                <div style="padding: 15px;">
+                    <h3 style="margin: 0 0 8px 0; color: var(--dark-text); font-size: 16px;">Studio Moderne - Casablanca</h3>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 8px;">
+                        <span style="background: var(--primary-blue); color: var(--light-gray); padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">Logement</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">•</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">Hay Riad</span>
+                    </div>
+                    <div style="color: var(--dark-text); font-size: 14px; margin-bottom: 10px;">
+                        <strong style="color: var(--success-green);">3500 MAD/mois</strong>
+                    </div>
+                    <p style="color: var(--medium-text); font-size: 12px; line-height: 1.4; margin: 0 0 12px 0;">
+                        Studio meublé 25m², wifi inclus, proche université. Cuisine équipée, salle de bain privée.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+                        <i class='bx bx-check-circle' style="color: var(--success-green); font-size: 14px;"></i>
+                        <span style="color: var(--success-green); font-size: 11px;">Disponible immédiatement</span>
+                    </div>
+                    <a href="https://wa.me/212XXXXXXXXX?text=Bonjour, je suis intéressé par le studio à Casablanca (3500 MAD)" class="whatsapp-btn" style="display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: var(--light-gray); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%; text-align: center;">
+                        <i class='bx bxl-whatsapp' style="margin-right: 5px; font-size: 16px;"></i>
+                        Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-item" data-category="logement" style="background: var(--light-gray); border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="service-header" style="height: 100px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark)); position: relative; display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 32px;">
+                    <i class='bx bx-group'></i>
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--success-green); color: var(--light-gray); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">
+                        Disponible
+                    </div>
+                </div>
+                <div style="padding: 15px;">
+                    <h3 style="margin: 0 0 8px 0; color: var(--dark-text); font-size: 16px;">Colocation Communautaire - Rabat</h3>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 8px;">
+                        <span style="background: var(--primary-blue); color: var(--light-gray); padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">Logement</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">•</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">Agdal</span>
+                    </div>
+                    <div style="color: var(--dark-text); font-size: 14px; margin-bottom: 10px;">
+                        <strong style="color: var(--success-green);">2800 MAD/mois</strong>
+                    </div>
+                    <p style="color: var(--medium-text); font-size: 12px; line-height: 1.4; margin: 0 0 12px 0;">
+                        Chambre privée dans colocation avec 3 membres de la communauté. Cuisine, salon et salle de bain partagés.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+                        <i class='bx bx-check-circle' style="color: var(--success-green); font-size: 14px;"></i>
+                        <span style="color: var(--success-green); font-size: 11px;">Disponible immédiatement</span>
+                    </div>
+                    <a href="https://wa.me/212XXXXXXXXX?text=Bonjour, je suis intéressé par la colocation à Rabat (2800 MAD)" class="whatsapp-btn" style="display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: var(--light-gray); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%; text-align: center;">
+                        <i class='bx bxl-whatsapp' style="margin-right: 5px; font-size: 16px;"></i>
+                        Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-item" data-category="logement" style="background: var(--light-gray); border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="service-header" style="height: 100px; background: linear-gradient(135deg, var(--primary-blue), var(--primary-dark)); position: relative; display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 32px;">
+                    <i class='bx bx-home-smile'></i>
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--warning-yellow); color: var(--dark-text); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">
+                        Bientôt libre
+                    </div>
+                </div>
+                <div style="padding: 15px;">
+                    <h3 style="margin: 0 0 8px 0; color: var(--dark-text); font-size: 16px;">Appartement 2 pièces - Marrakech</h3>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 8px;">
+                        <span style="background: var(--primary-blue); color: var(--light-gray); padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">Logement</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">•</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">Gueliz</span>
+                    </div>
+                    <div style="color: var(--dark-text); font-size: 14px; margin-bottom: 10px;">
+                        <strong style="color: var(--success-green);">4200 MAD/mois</strong>
+                    </div>
+                    <p style="color: var(--medium-text); font-size: 12px; line-height: 1.4; margin: 0 0 12px 0;">
+                        Appartement 2 pièces avec balcon, climatisation. Idéal pour couple ou colocation à 2.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+                        <i class='bx bx-time' style="color: var(--warning-yellow); font-size: 14px;"></i>
+                        <span style="color: var(--warning-yellow); font-size: 11px;">Disponible le 15 novembre</span>
+                    </div>
+                    <a href="https://wa.me/212XXXXXXXXX?text=Bonjour, je suis intéressé par l'appartement à Marrakech (4200 MAD)" class="whatsapp-btn" style="display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: var(--light-gray); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%; text-align: center;">
+                        <i class='bx bxl-whatsapp' style="margin-right: 5px; font-size: 16px;"></i>
+                        Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <!-- Emplois -->
+            <div class="service-item" data-category="emploi" style="background: var(--light-gray); border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="service-header" style="height: 100px; background: linear-gradient(135deg, var(--success-green), #00a085); position: relative; display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 32px;">
+                    <i class='bx bx-home-smile'></i>
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--primary-blue); color: var(--light-gray); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">
+                        Urgent
+                    </div>
+                </div>
+                <div style="padding: 15px;">
+                    <h3 style="margin: 0 0 8px 0; color: var(--dark-text); font-size: 16px;">Services de ménage - Casablanca</h3>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 8px;">
+                        <span style="background: var(--success-green); color: var(--light-gray); padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">Emploi</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">•</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">Maarif</span>
+                    </div>
+                    <div style="color: var(--dark-text); font-size: 14px; margin-bottom: 10px;">
+                        <strong style="color: var(--success-green);">2500 MAD/mois</strong>
+                    </div>
+                    <p style="color: var(--medium-text); font-size: 12px; line-height: 1.4; margin: 0 0 12px 0;">
+                        Temps partiel, après-midi. Ménage résidentiel, horaires flexibles selon études.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+                        <i class='bx bx-check-circle' style="color: var(--success-green); font-size: 14px;"></i>
+                        <span style="color: var(--success-green); font-size: 11px;">Début immédiat possible</span>
+                    </div>
+                    <a href="https://wa.me/212XXXXXXXXX?text=Bonjour, je suis intéressé par le poste de ménage à Casablanca (2500 MAD)" class="whatsapp-btn" style="display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: var(--light-gray); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%; text-align: center;">
+                        <i class='bx bxl-whatsapp' style="margin-right: 5px; font-size: 16px;"></i>
+                        Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-item" data-category="emploi" style="background: var(--light-gray); border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="service-header" style="height: 100px; background: linear-gradient(135deg, var(--success-green), #00a085); position: relative; display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 32px;">
+                    <i class='bx bx-group'></i>
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--success-green); color: var(--light-gray); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">
+                        Disponible
+                    </div>
+                </div>
+                <div style="padding: 15px;">
+                    <h3 style="margin: 0 0 8px 0; color: var(--dark-text); font-size: 16px;">Garde d'enfants - Rabat</h3>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 8px;">
+                        <span style="background: var(--success-green); color: var(--light-gray); padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">Emploi</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">•</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">Souissi</span>
+                    </div>
+                    <div style="color: var(--dark-text); font-size: 14px; margin-bottom: 10px;">
+                        <strong style="color: var(--success-green);">2000 MAD/mois</strong>
+                    </div>
+                    <p style="color: var(--medium-text); font-size: 12px; line-height: 1.4; margin: 0 0 12px 0;">
+                        Garde d'enfants après-midi, 2 enfants (5 et 8 ans). Compatible avec études du matin.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+                        <i class='bx bx-check-circle' style="color: var(--success-green); font-size: 14px;"></i>
+                        <span style="color: var(--success-green); font-size: 11px;">Entretien cette semaine</span>
+                    </div>
+                    <a href="https://wa.me/212XXXXXXXXX?text=Bonjour, je suis intéressé par le poste de garde d'enfants à Rabat (2000 MAD)" class="whatsapp-btn" style="display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: var(--light-gray); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%; text-align: center;">
+                        <i class='bx bxl-whatsapp' style="margin-right: 5px; font-size: 16px;"></i>
+                        Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+
+            <div class="service-item" data-category="emploi" style="background: var(--light-gray); border: 1px solid #e9ecef; border-radius: 12px; overflow: hidden; box-shadow: 0 2px 8px rgba(0,0,0,0.1);">
+                <div class="service-header" style="height: 100px; background: linear-gradient(135deg, var(--success-green), #00a085); position: relative; display: flex; align-items: center; justify-content: center; color: var(--light-gray); font-size: 32px;">
+                    <i class='bx bx-restaurant'></i>
+                    <div style="position: absolute; top: 10px; right: 10px; background: var(--success-green); color: var(--light-gray); padding: 4px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">
+                        Disponible
+                    </div>
+                </div>
+                <div style="padding: 15px;">
+                    <h3 style="margin: 0 0 8px 0; color: var(--dark-text); font-size: 16px;">Serveur Restaurant - Marrakech</h3>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 8px;">
+                        <span style="background: var(--success-green); color: var(--light-gray); padding: 3px 8px; border-radius: 12px; font-size: 10px; font-weight: 600;">Emploi</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">•</span>
+                        <span style="color: var(--medium-text); font-size: 12px;">Médina</span>
+                    </div>
+                    <div style="color: var(--dark-text); font-size: 14px; margin-bottom: 10px;">
+                        <strong style="color: var(--success-green);">3000 MAD/mois</strong>
+                    </div>
+                    <p style="color: var(--medium-text); font-size: 12px; line-height: 1.4; margin: 0 0 12px 0;">
+                        Restaurant traditionnel, service weekend et soirées. Expérience appréciée mais pas obligatoire.
+                    </p>
+                    <div style="display: flex; align-items: center; gap: 5px; margin-bottom: 12px;">
+                        <i class='bx bx-check-circle' style="color: var(--success-green); font-size: 14px;"></i>
+                        <span style="color: var(--success-green); font-size: 11px;">Formation fournie</span>
+                    </div>
+                    <a href="https://wa.me/212XXXXXXXXX?text=Bonjour, je suis intéressé par le poste de serveur à Marrakech (3000 MAD)" class="whatsapp-btn" style="display: inline-flex; align-items: center; justify-content: center; background: var(--whatsapp-green); color: var(--light-gray); text-decoration: none; padding: 8px 12px; border-radius: 8px; font-size: 12px; width: 100%; text-align: center;">
+                        <i class='bx bxl-whatsapp' style="margin-right: 5px; font-size: 16px;"></i>
+                        Contacter sur WhatsApp
+                    </a>
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Grille détaillée des services générée dynamiquement -->
+        <div id="serviceDetailsGrid" class="service-details-grid"></div>
+
+        <!-- Stats en bas -->
+        <div style="background: linear-gradient(135deg, var(--light-blue), var(--light-bg)); padding: 15px; border-radius: 12px; margin-top: 20px; text-align: center; border: 1px solid var(--primary-blue)33;">
+            <p style="margin: 0; font-size: 13px; color: var(--dark-text);">
+                <i class='bx bx-trending-up' style="color: var(--success-green); margin-right: 5px;"></i>
+                <strong>85+</strong> services actifs • <strong>200+</strong> demandes cette semaine • <strong>98%</strong> de satisfaction
+            </p>
+        </div>
+    </div>
+
+    <!-- Script unique et propre -->
+    <script>
+        // Variables globales
+        let currentModal = null;
+        let currentSlide = 0;
+        let currentUser = null;
+        let isLoggedIn = false;
+
+        /* ===========================
+           GESTION DES MODALES ET NOTIFICATIONS
+        =========================== */
+
+        // Fonction pour afficher une notification toast
+        function showToast(message, type = 'success', duration = 3000) {
+            const toast = document.createElement('div');
+            toast.className = `toast ${type}`;
+            
+            const icon = type === 'success' ? 'bx-check-circle' : 'bx-error-circle';
+            
+            toast.innerHTML = `
+                <div class="toast-content">
+                    <i class='bx ${icon} toast-icon' style="color: ${type === 'success' ? 'var(--success-green)' : '#e74c3c'}"></i>
+                    <div class="toast-message">${message}</div>
+                </div>
+            `;
+            
+            document.body.appendChild(toast);
+            
+            // Animer l'apparition
+            setTimeout(() => toast.classList.add('show'), 100);
+            
+            // Supprimer après la durée
+            setTimeout(() => {
+                toast.classList.remove('show');
+                setTimeout(() => document.body.removeChild(toast), 300);
+            }, duration);
+        }
+
+        function openModal(modalId) {
+            closeModal();
+            currentModal = document.getElementById(modalId);
+            if (currentModal) {
+                currentModal.style.display = 'block';
+                document.body.style.overflow = 'hidden';
+                
+                // Auto-focus sur le premier champ
+                const firstInput = currentModal.querySelector('input:not([type="checkbox"]):not([type="radio"])');
+                if (firstInput) {
+                    firstInput.focus();
+                }
+            }
+        }
+
+        function closeModal() {
+            if (currentModal) {
+                currentModal.style.display = 'none';
+                currentModal = null;
+                document.body.style.overflow = 'auto';
+            }
+            const modals = document.querySelectorAll('.modal');
+            modals.forEach(modal => {
+                modal.style.display = 'none';
+            });
+            document.body.style.overflow = 'auto';
+        }
+
+        /* ===========================
+           SYSTÈME D'AUTHENTIFICATION
+        =========================== */
+
+        function showPublishModal() {
+            if (!isLoggedIn) {
+                openModal('auth-modal');
+            } else {
+                openModal('publish-modal');
+            }
+        }
+
+        // Nouvelles fonctions pour modales simplifiées
+        function showLoginModal() {
+            closeModal();
+            openModal('auth-modal');
+        }
+
+        function showRegisterModal() {
+            closeModal();
+            openModal('register-modal');
+        }
+
+        function handleLogin() {
+            const email = document.getElementById('login-email').value;
+            const password = document.getElementById('login-password').value;
+
+            if (!email || !password) {
+                showToast('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            // Simulation d'une connexion avec loading
+            const loginBtn = document.querySelector('#auth-modal button');
+            const originalText = loginBtn.textContent;
+            loginBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Connexion...';
+            loginBtn.disabled = true;
+
+            // Simulation d'une connexion instantanée
+            currentUser = {
+                email: email,
+                name: email.split('@')[0],
+                isProfileComplete: true
+            };
+            isLoggedIn = true;
+
+            showToast('Connexion réussie ! 🎉');
+            closeModal();
+            openModal('publish-modal');
+
+            loginBtn.textContent = originalText;
+            loginBtn.disabled = false;
+        }
+
+        function handleRegister() {
+            const name = document.getElementById('register-name').value;
+            const email = document.getElementById('register-email').value;
+            const phone = document.getElementById('register-phone').value;
+            const password = document.getElementById('register-password').value;
+
+            if (!name || !email || !phone || !password) {
+                showToast('Veuillez remplir tous les champs', 'error');
+                return;
+            }
+
+            // Simulation d'une inscription avec loading
+            const registerBtn = document.querySelector('#register-modal button');
+            const originalText = registerBtn.textContent;
+            registerBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Création...';
+            registerBtn.disabled = true;
+
+            setTimeout(() => {
+                currentUser = {
+                    name: name,
+                    email: email,
+                    phone: phone,
+                    isProfileComplete: true
+                };
+                isLoggedIn = true;
+
+                showToast(`Bienvenue ${name} ! 🎊`);
+                closeModal();
+                
+                setTimeout(() => {
+                    openModal('publish-modal');
+                }, 800);
+
+                registerBtn.textContent = originalText;
+                registerBtn.disabled = false;
+            }, 1500);
+        }
+
+        /* ===========================
+           PUBLICATION D'ANNONCES
+        =========================== */
+
+        function selectAdType(type) {
+            // Reset all buttons
+            document.querySelectorAll('.ad-type-btn').forEach(btn => {
+                btn.style.borderColor = 'var(--border-light)';
+                btn.style.background = 'var(--light-gray)';
+            });
+
+            // Hide all forms
+            document.querySelectorAll('.ad-form').forEach(form => {
+                form.style.display = 'none';
+            });
+
+            // Style selected button
+            const selectedBtn = document.getElementById(`ad-type-${type}`);
+            if (selectedBtn) {
+                selectedBtn.style.borderColor = type === 'logement' ? 'var(--primary-blue)' : 'var(--success-green)';
+                selectedBtn.style.background = type === 'logement' ? 'rgba(52, 152, 219, 0.1)' : 'rgba(39, 174, 96, 0.1)';
+            }
+
+            // Show corresponding form
+            const form = document.getElementById(`${type === 'logement' ? 'housing' : 'job'}-form`);
+            if (form) {
+                form.style.display = 'block';
+            }
+
+            // Enable publish button
+            const publishBtn = document.getElementById('publish-btn');
+            if (publishBtn) {
+                publishBtn.disabled = false;
+            }
+        }
+
+        /* ===========================
+           GESTION DES FICHIERS MÉDIA
+        =========================== */
+
+        function handleMediaUpload(inputElement, previewContainerId) {
+            const files = Array.from(inputElement.files);
+            const maxFiles = 5;
+            const maxSize = 5 * 1024 * 1024; // 5MB
+
+            if (files.length > maxFiles) {
+                showToast(`Maximum ${maxFiles} fichiers autorisés`, 'error');
+                inputElement.value = '';
+                return;
+            }
+
+            let previewContainer = document.getElementById(previewContainerId);
+            if (!previewContainer) {
+                previewContainer = document.createElement('div');
+                previewContainer.id = previewContainerId;
+                previewContainer.className = 'file-preview';
+                inputElement.parentNode.appendChild(previewContainer);
+            }
+
+            previewContainer.innerHTML = '';
+
+            files.forEach((file, index) => {
+                if (file.size > maxSize) {
+                    showToast(`${file.name} dépasse 5MB`, 'error');
+                    return;
+                }
+
+                const previewItem = document.createElement('div');
+                previewItem.className = 'file-preview-item';
+
+                if (file.type.startsWith('image/')) {
+                    const img = document.createElement('img');
+                    img.src = URL.createObjectURL(file);
+                    previewItem.appendChild(img);
+                } else {
+                    const icon = document.createElement('div');
+                    icon.style.cssText = 'width:100%;height:100%;display:flex;align-items:center;justify-content:center;background:#f8f9fa;color:#666;font-size:24px;';
+                    icon.innerHTML = '📄';
+                    previewItem.appendChild(icon);
+                }
+
+                const removeBtn = document.createElement('button');
+                removeBtn.className = 'remove-file';
+                removeBtn.innerHTML = '×';
+                removeBtn.onclick = () => removeFile(index, inputElement, previewContainerId);
+                previewItem.appendChild(removeBtn);
+
+                previewContainer.appendChild(previewItem);
+            });
+        }
+
+        function removeFile(index, inputElement, previewContainerId) {
+            const dt = new DataTransfer();
+            const files = Array.from(inputElement.files);
+            
+            files.forEach((file, i) => {
+                if (i !== index) {
+                    dt.items.add(file);
+                }
+            });
+            
+            inputElement.files = dt.files;
+            handleMediaUpload(inputElement, previewContainerId);
+        }
+
+        function publishAd() {
+            // Récupération des fichiers média selon le type d'annonce
+            let mediaFiles = [];
+            if (document.getElementById('housing-form').style.display !== 'none') {
+                const housingMedia = document.getElementById('housing-media');
+                mediaFiles = Array.from(housingMedia.files);
+            } else if (document.getElementById('job-form').style.display !== 'none') {
+                const jobMedia = document.getElementById('job-media');
+                mediaFiles = Array.from(jobMedia.files);
+            }
+
+            // Simulation de publication avec loading
+            const publishBtn = document.getElementById('publish-btn');
+            const originalText = publishBtn.textContent;
+            publishBtn.innerHTML = '<i class="bx bx-loader-alt bx-spin"></i> Publication...';
+            publishBtn.disabled = true;
+
+            // Message de succès avec info sur les médias
+            let successMessage = '🎉 Annonce publiée avec succès !';
+            if (mediaFiles.length > 0) {
+                successMessage += ` (${mediaFiles.length} fichier${mediaFiles.length > 1 ? 's' : ''} inclus)`;
+            }
+
+            showToast(successMessage, 'success', 4000);
+            closeModal();
+            
+            publishBtn.textContent = originalText;
+            publishBtn.disabled = false;
+
+            // Réinitialiser les champs de fichier
+            const housingMedia = document.getElementById('housing-media');
+            const jobMedia = document.getElementById('job-media');
+            if (housingMedia) {
+                housingMedia.value = '';
+                const preview = document.getElementById('housing-media-preview');
+                if (preview) preview.innerHTML = '';
+            }
+            if (jobMedia) {
+                jobMedia.value = '';
+                const preview = document.getElementById('job-media-preview');
+                if (preview) preview.innerHTML = '';
+            }
+        }
+
+        /* ===========================
+           MENU HAMBURGER FUNCTIONS
+        =========================== */
+
+        function toggleHamburgerMenu() {
+            const menu = document.getElementById('hamburgerMenu');
+            const overlay = document.getElementById('hamburgerOverlay');
+            const btn = document.getElementById('hamburgerBtn');
+            
+            menu.classList.toggle('active');
+            overlay.classList.toggle('active');
+            btn.classList.toggle('active');
+            
+            // Désactiver le scroll du body quand le menu est ouvert
+            if (menu.classList.contains('active')) {
+                document.body.style.overflow = 'hidden';
+            } else {
+                document.body.style.overflow = '';
+            }
+        }
+
+        function closeHamburgerMenu() {
+            const menu = document.getElementById('hamburgerMenu');
+            const overlay = document.getElementById('hamburgerOverlay');
+            const btn = document.getElementById('hamburgerBtn');
+            
+            menu.classList.remove('active');
+            overlay.classList.remove('active');
+            btn.classList.remove('active');
+            document.body.style.overflow = '';
+        }
+
+        function showProfile() {
+            closeHamburgerMenu();
+            if (isLoggedIn) {
+                showToast(`👤 Profil de ${currentUser.name}`, 'info', 3000);
+                // Ici vous pouvez ajouter la logique pour afficher le profil
+            } else {
+                showToast('🔐 Connectez-vous pour accéder à votre profil', 'warning');
+                setTimeout(() => showLoginModal(), 1000);
+            }
+        }
+
+        function showPrivacyPolicy() {
+            closeHamburgerMenu();
+            openModal('privacy-modal');
+        }
+
+        function showAbout() {
+            closeHamburgerMenu();
+            openModal('about-modal');
+        }
+
+        function contactSupport() {
+            closeHamburgerMenu();
+            const message = encodeURIComponent('Bonjour, j\'ai besoin d\'aide avec SubsaMa...');
+            const whatsappUrl = `https://wa.me/212600000000?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        /* ===========================
+           AUTRES FONCTIONS
+        =========================== */
+
+        function setActiveNav(element, section) {
+            document.querySelectorAll('.nav-item').forEach(item => {
+                item.classList.remove('active');
+            });
+            
+            if (element) {
+                element.classList.add('active');
+            }
+        }
+
+        function filterServices(category) {
+            if (category === 'logement') {
+                showHousingList();
+            } else if (category === 'emploi') {
+                showJobList();
+            }
+        }
+
+        function showHousingList() {
+            alert('Liste des logements - Fonctionnalité en cours de développement');
+        }
+
+        function showJobList() {
+            alert('Liste des emplois - Fonctionnalité en cours de développement');
+        }
+
+        function simulateProvider() {
+            alert('Simulation fournisseur - Fonctionnalité en cours de développement');
+        }
+
+        function simulateSearch() {
+            alert('Recherche - Fonctionnalité en cours de développement');
+        }
+
+        /* ===========================
+           ÉVÉNEMENTS
+        =========================== */
+
+        window.onclick = function(event) {
+            if (event.target.classList && event.target.classList.contains('modal')) {
+                closeModal();
+            }
+        }
+
+        document.addEventListener('keydown', function(event) {
+            if (event.key === 'Escape') {
+                closeModal();
+            }
+        });
+
+        console.log('✅ Toutes les fonctions sont chargées et prêtes');
+    </script>
+
+    <style>
+        @keyframes slideInUp {
+            from {
+                transform: translateY(50px);
+                opacity: 0;
+            }
+            to {
+                transform: translateY(0);
+                opacity: 1;
+            }
+        }
+
+        /* Styles pour les onglets d'authentification */
+        .auth-tab {
+            transition: all 0.3s ease;
+        }
+
+        .auth-tab:hover {
+            color: var(--primary-blue) !important;
+        }
+
+        .auth-tab.active {
+            font-weight: 600 !important;
+        }
+
+        /* Styles pour les formulaires d'authentification */
+        .auth-form input:focus,
+        .auth-form select:focus,
+        .auth-form textarea:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+            box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.1);
+        }
+
+        /* Styles pour les boutons de type d'annonce */
+        .ad-type-btn {
+            transition: all 0.3s ease;
+        }
+
+        .ad-type-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        /* Styles pour les formulaires d'annonces */
+        .ad-form {
+            animation: slideInUp 0.3s ease;
+        }
+
+        /* Styles responsifs pour les modales */
+        @media (max-width: 768px) {
+            .modal-content {
+                margin: 10px;
+                max-height: 90vh;
+                overflow-y: auto;
+            }
+
+            .modal-content h3 {
+                font-size: 18px;
+            }
+
+            .ad-type-btn {
+                flex-direction: column;
+                text-align: center;
+                gap: 5px;
+            }
+
+            .ad-type-btn i {
+                font-size: 24px !important;
+            }
+        }
+
+        /* Animations pour les éléments interactifs */
+        .modal-content input,
+        .modal-content select,
+        .modal-content textarea,
+        .modal-content button {
+            transition: all 0.2s ease;
+        }
+
+        .modal-content button:hover {
+            transform: translateY(-1px);
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+        }
+
+        .modal-content button:active {
+            transform: translateY(0);
+        }
+
+        /* Styles pour la section photo de profil */
+        .profile-avatar {
+            transition: all 0.3s ease;
+        }
+
+        .profile-avatar:hover {
+            transform: scale(1.05);
+        }
+
+        /* Styles pour les checkboxes */
+        input[type="checkbox"] {
+            accent-color: var(--primary-blue);
+            cursor: pointer;
+        }
+
+        /* Styles pour la zone de upload de photos */
+        .photo-upload-zone:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+            border-color: var(--primary-blue);
+        }
+    </style>
+
+    <script>
+        // Initialisation des événements pour les champs de fichier
+        document.addEventListener('DOMContentLoaded', function() {
+            // Événement pour les fichiers de logement
+            const housingMedia = document.getElementById('housing-media');
+            if (housingMedia) {
+                housingMedia.addEventListener('change', function() {
+                    handleMediaUpload(this, 'housing-media-preview');
+                });
+            }
+
+            // Événement pour les fichiers d'emploi
+            const jobMedia = document.getElementById('job-media');
+            if (jobMedia) {
+                jobMedia.addEventListener('change', function() {
+                    handleMediaUpload(this, 'job-media-preview');
+                });
+            }
+        });
+    </script>
+</body>
+</html>
